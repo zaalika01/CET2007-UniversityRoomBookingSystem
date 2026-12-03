@@ -1,8 +1,8 @@
 # CET2007 - University Room Booking System
 
-Name: Harry
-Student ID: bj34bj
-Module: CET2007 Functional Application Design and Development (Scenario 3)
+- Name: Harry
+- Student ID: bj34bj
+- Module: CET2007 Functional Application Design and Development (Scenario 3)
 
 ## What is this project?
 
