@@ -1,0 +1,9 @@
+2026-12-03 18:27:03 | Program started
+2026-12-03 18:27:03 | Loaded 8 rooms (0 invalid records skipped)
+2026-12-03 18:27:03 | Loaded 6 bookings (0 invalid records skipped)
+2026-12-03 18:27:03 | Search by ID 'LT1' found 1 room(s)
+2026-12-03 18:27:03 | Search by name 'computer' found 3 room(s)
+2026-12-03 18:27:03 | Sorted rooms by capacity (ascending)
+2026-12-03 18:27:03 | Suitability check for Web Development: 0 of 8 rooms suitable
+2026-12-03 18:27:03 | Booking REJECTED: Web Development in CL3 - already booked by Web Development on 2026-12-08 from 09:00 to 12:00
+2026-12-03 18:27:03 | Program closed
