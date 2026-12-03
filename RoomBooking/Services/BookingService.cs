@@ -121,5 +121,83 @@ namespace RoomBooking.Services
             }
             return null;
         }
+
+        // linear search by room ID (exact match, capital letters do not matter)
+        public List<Room> SearchById(string id)
+        {
+            List<Room> results = new List<Room>();
+            foreach (Room room in rooms)
+            {
+                if (string.Equals(room.Id, id.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    results.Add(room);
+                }
+            }
+            logger.Log("Search by ID '" + id + "' found " + results.Count + " room(s)");
+            return results;
+        }
+
+        // linear search by room name (part of the name is enough)
+        public List<Room> SearchByName(string text)
+        {
+            List<Room> results = new List<Room>();
+            foreach (Room room in rooms)
+            {
+                if (room.Name.IndexOf(text.Trim(), StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    results.Add(room);
+                }
+            }
+            logger.Log("Search by name '" + text + "' found " + results.Count + " room(s)");
+            return results;
+        }
+
+        // INSERTION SORT written by hand (no List.Sort). It sorts a copy, so the real list keeps its order.
+        // criteria: "capacity", "name" or "id"
+        public List<Room> SortRooms(string criteria, bool ascending)
+        {
+            List<Room> sorted = new List<Room>(rooms);
+
+            for (int i = 1; i < sorted.Count; i++)
+            {
+                Room current = sorted[i];
+                int j = i - 1;
+
+                // move bigger (or smaller) rooms one place to the right
+                while (j >= 0 && ComesBefore(current, sorted[j], criteria, ascending))
+                {
+                    sorted[j + 1] = sorted[j];
+                    j--;
+                }
+                sorted[j + 1] = current;
+            }
+
+            logger.Log("Sorted rooms by " + criteria + (ascending ? " (ascending)" : " (descending)"));
+            return sorted;
+        }
+
+        // true if room a must be placed before room b
+        private bool ComesBefore(Room a, Room b, string criteria, bool ascending)
+        {
+            int result;
+            if (criteria == "capacity")
+            {
+                result = a.Capacity.CompareTo(b.Capacity);
+            }
+            else if (criteria == "name")
+            {
+                result = string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+            }
+            else
+            {
+                result = string.Compare(a.Id, b.Id, StringComparison.OrdinalIgnoreCase);
+            }
+
+            if (ascending)
+            {
+                return result < 0;
+            }
+            return result > 0;
+        }
     }
 }
