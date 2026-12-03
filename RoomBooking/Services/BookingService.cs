@@ -199,5 +199,89 @@ namespace RoomBooking.Services
             }
             return result > 0;
         }
+
+        // all reasons why the session does not fit this room (empty list = the room can be booked)
+        public List<string> GetProblems(Room room, TeachingSession session)
+        {
+            // capacity, equipment and room type rules (polymorphism: each room type checks itself)
+            List<string> problems = room.CheckSuitability(session);
+
+            // check the time against the bookings that already exist for this room
+            foreach (TeachingSession booking in bookings)
+            {
+                bool sameRoom = string.Equals(booking.RoomId, room.Id, StringComparison.OrdinalIgnoreCase);
+                if (sameRoom && session.OverlapsWith(booking))
+                {
+                    problems.Add("already booked by " + booking.ModuleName + " on " + booking.Date.ToString("yyyy-MM-dd") +
+                                 " from " + booking.StartTime.ToString(@"hh\:mm") + " to " + booking.EndTime.ToString(@"hh\:mm"));
+                }
+            }
+
+            return problems;
+        }
+
+        // checks the session against every room: room ID -> list of problems
+        public Dictionary<string, List<string>> CheckAllRooms(TeachingSession session)
+        {
+            Dictionary<string, List<string>> results = new Dictionary<string, List<string>>();
+            int suitable = 0;
+
+            foreach (Room room in rooms)
+            {
+                List<string> problems = GetProblems(room, session);
+                results[room.Id] = problems;
+                if (problems.Count == 0)
+                {
+                    suitable++;
+                }
+            }
+
+            logger.Log("Suitability check for " + session.ModuleName + ": " + suitable + " of " + rooms.Count + " rooms suitable");
+            return results;
+        }
+
+        // creates the booking only if every condition is OK, otherwise throws a BookingException
+        public void CreateBooking(string roomId, TeachingSession session)
+        {
+            if (!session.IsValid())
+            {
+                logger.Log("Booking REJECTED: the session details are not valid");
+                throw new BookingException("The teaching session details are not valid.");
+            }
+
+            Room room = FindRoomById(roomId);
+            if (room == null)
+            {
+                logger.Log("Booking REJECTED: room '" + roomId + "' does not exist");
+                throw new BookingException("Room '" + roomId + "' does not exist.");
+            }
+
+            List<string> problems = GetProblems(room, session);
+            if (problems.Count > 0)
+            {
+                string reason = string.Join("; ", problems);
+                logger.Log("Booking REJECTED: " + session.ModuleName + " in " + room.Id + " - " + reason);
+                throw new BookingException("Room " + room.Id + " cannot be booked: " + reason + ".");
+            }
+
+            // all conditions are OK, so the booking can be made
+            session.RoomId = room.Id;
+            bookings.Add(session);
+
+            try
+            {
+                bookingRepository.SaveAll(bookings);
+            }
+            catch (BookingException ex)
+            {
+                // the file could not be saved, so the booking is taken back
+                bookings.Remove(session);
+                session.RoomId = "";
+                logger.Log("ERROR saving bookings: " + ex.Message);
+                throw;
+            }
+
+            logger.Log("Booking CREATED: " + session.ToString() + " in " + room.Id + " (" + room.Name + ")");
+        }
     }
 }
