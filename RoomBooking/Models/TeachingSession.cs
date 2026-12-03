@@ -45,7 +45,7 @@ namespace RoomBooking.Models
             {
                 return false;
             }
-            return StartTime <= other.EndTime && other.StartTime <= EndTime;
+            return StartTime < other.EndTime && other.StartTime < EndTime;
         }
 
         public override string ToString()
