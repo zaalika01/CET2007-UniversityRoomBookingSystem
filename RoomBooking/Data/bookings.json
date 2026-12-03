@@ -1,0 +1,56 @@
+[
+  {
+    "ModuleName": "Programming 1",
+    "NumberOfStudents": 25,
+    "RequiredEquipment": [ "Computers", "Projector" ],
+    "Date": "2026-12-07T00:00:00",
+    "StartTime": "09:00:00",
+    "EndTime": "11:00:00",
+    "RoomId": "CL1"
+  },
+  {
+    "ModuleName": "Software Engineering",
+    "NumberOfStudents": 150,
+    "RequiredEquipment": [ "Projector", "Microphone" ],
+    "Date": "2026-12-07T00:00:00",
+    "StartTime": "10:00:00",
+    "EndTime": "12:00:00",
+    "RoomId": "LT1"
+  },
+  {
+    "ModuleName": "Databases Tutorial",
+    "NumberOfStudents": 20,
+    "RequiredEquipment": [ "Whiteboard" ],
+    "Date": "2026-12-07T00:00:00",
+    "StartTime": "13:00:00",
+    "EndTime": "14:00:00",
+    "RoomId": "S101"
+  },
+  {
+    "ModuleName": "Web Development",
+    "NumberOfStudents": 36,
+    "RequiredEquipment": [ "Computers" ],
+    "Date": "2026-12-08T00:00:00",
+    "StartTime": "09:00:00",
+    "EndTime": "12:00:00",
+    "RoomId": "CL3"
+  },
+  {
+    "ModuleName": "Maths for Computing",
+    "NumberOfStudents": 110,
+    "RequiredEquipment": [ "Projector" ],
+    "Date": "2026-12-08T00:00:00",
+    "StartTime": "14:00:00",
+    "EndTime": "16:00:00",
+    "RoomId": "LT2"
+  },
+  {
+    "ModuleName": "Project Meeting",
+    "NumberOfStudents": 15,
+    "RequiredEquipment": [ "Projector", "Whiteboard" ],
+    "Date": "2026-12-08T00:00:00",
+    "StartTime": "10:00:00",
+    "EndTime": "11:30:00",
+    "RoomId": "S102"
+  }
+]

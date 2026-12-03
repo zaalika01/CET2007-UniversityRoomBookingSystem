@@ -1,0 +1,11 @@
+[
+  {
+    "type": "StandardRoom",
+    "Id": "S101",
+    "Name": "Seminar Room A",
+    "Capacity": 30,
+    "Equipment": [ "Projector", "Whiteboard"
+  },
+  {
+    "type": "ComputerLab"
+    "Id": "CL1"

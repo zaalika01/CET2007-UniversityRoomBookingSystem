@@ -1,0 +1,38 @@
+[
+  {
+    "type": "StandardRoom",
+    "Id": "S101",
+    "Name": "Seminar Room A",
+    "Capacity": 30,
+    "Equipment": [ "Projector", "Whiteboard" ]
+  },
+  {
+    "type": "StandardRoom",
+    "Id": "S900",
+    "Name": "Broken Room",
+    "Capacity": -5,
+    "Equipment": [ "Whiteboard" ]
+  },
+  {
+    "type": "LectureTheatre",
+    "Id": "LT9",
+    "Name": "Small Lecture Theatre",
+    "Capacity": 50,
+    "Equipment": [ "Projector" ]
+  },
+  {
+    "type": "ComputerLab",
+    "Id": "CL9",
+    "Name": "Lab With No Computers",
+    "Capacity": 20,
+    "Equipment": [ "Computers" ],
+    "Workstations": 0
+  },
+  {
+    "type": "StandardRoom",
+    "Id": "S101",
+    "Name": "Duplicate ID Room",
+    "Capacity": 25,
+    "Equipment": []
+  }
+]

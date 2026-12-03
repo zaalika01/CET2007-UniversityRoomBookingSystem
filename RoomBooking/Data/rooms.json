@@ -1,0 +1,61 @@
+[
+  {
+    "type": "StandardRoom",
+    "Id": "S101",
+    "Name": "Seminar Room A",
+    "Capacity": 30,
+    "Equipment": [ "Projector", "Whiteboard" ]
+  },
+  {
+    "type": "StandardRoom",
+    "Id": "S102",
+    "Name": "Seminar Room B",
+    "Capacity": 40,
+    "Equipment": [ "Projector", "Whiteboard", "Microphone" ]
+  },
+  {
+    "type": "StandardRoom",
+    "Id": "S201",
+    "Name": "Tutorial Room 1",
+    "Capacity": 20,
+    "Equipment": [ "Whiteboard" ]
+  },
+  {
+    "type": "ComputerLab",
+    "Id": "CL1",
+    "Name": "Computer Lab 1",
+    "Capacity": 30,
+    "Equipment": [ "Computers", "Projector", "Whiteboard" ],
+    "Workstations": 30
+  },
+  {
+    "type": "ComputerLab",
+    "Id": "CL2",
+    "Name": "Computer Lab 2",
+    "Capacity": 24,
+    "Equipment": [ "Computers", "Projector" ],
+    "Workstations": 24
+  },
+  {
+    "type": "ComputerLab",
+    "Id": "CL3",
+    "Name": "Computer Lab 3",
+    "Capacity": 40,
+    "Equipment": [ "Computers", "Projector", "Whiteboard" ],
+    "Workstations": 36
+  },
+  {
+    "type": "LectureTheatre",
+    "Id": "LT1",
+    "Name": "Main Lecture Theatre",
+    "Capacity": 200,
+    "Equipment": [ "Projector", "Microphone", "Recording System", "Whiteboard" ]
+  },
+  {
+    "type": "LectureTheatre",
+    "Id": "LT2",
+    "Name": "Science Lecture Theatre",
+    "Capacity": 120,
+    "Equipment": [ "Projector", "Microphone" ]
+  }
+]
