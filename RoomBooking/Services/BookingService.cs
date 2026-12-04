@@ -4,7 +4,7 @@ using RoomBooking.Exceptions;
 using RoomBooking.Logging;
 using RoomBooking.Models;
 using RoomBooking.Storage;
-
+ 
 namespace RoomBooking.Services
 {
     // Holds the rooms and the bookings and does all the work of the system.
