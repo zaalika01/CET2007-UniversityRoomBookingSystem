@@ -7,7 +7,7 @@ using RoomBooking.Logging;
 using RoomBooking.Models;
 using RoomBooking.Services;
 using RoomBooking.Storage;
-
+ 
 namespace RoomBooking.Menu
 {
     // The console menu. It reads what the user types, checks it and prints the results.
