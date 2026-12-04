@@ -1,5 +1,5 @@
 using System;
-
+ 
 namespace RoomBooking.Exceptions
 {
     // My own exception class. I throw it when a booking is not allowed
