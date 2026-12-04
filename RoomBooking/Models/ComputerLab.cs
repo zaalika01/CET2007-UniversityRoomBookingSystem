@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-
+ 
 namespace RoomBooking.Models
 {
     // A computer lab: it also needs enough workstations for the students.
