@@ -9,7 +9,7 @@ namespace RoomBooking.Exceptions
         public BookingException(string message) : base(message)
         {
         }
-
+ 
         public BookingException(string message, Exception inner) : base(message, inner)
         {
         }
